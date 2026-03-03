@@ -1,0 +1,22 @@
+{
+  "name": "charlieplan-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "charlieplan-mcp workspace",
+  "scripts": {
+    "mcp:stdio": "cd mcp-server && pnpm exec tsx src/index-stdio.ts",
+    "mcp:dev": "pnpm --filter planka-api run build && pnpm --filter mcp-server dev",
+    "mcp:start": "pnpm --filter mcp-server start",
+    "planka:generate": "pnpm --filter planka-api generate",
+    "build": "pnpm --filter mcp-server... run build",
+    "typecheck": "pnpm --filter planka-api typecheck && pnpm --filter mcp-server typecheck",
+    "lint": "biome check mcp-server/src",
+    "lint:fix": "biome check --write mcp-server/src",
+    "test:unit": "pnpm --filter mcp-server test:unit",
+    "test:integration": "pnpm --filter mcp-server test:integration"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.4"
+  },
+  "packageManager": "pnpm@9.12.2+sha256.2ef6e547b0b07d841d605240dce4d635677831148cd30f6d564b8f4f928f73d2"
+}

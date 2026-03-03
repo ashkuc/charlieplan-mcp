@@ -1,0 +1,15 @@
+{
+	"compilerOptions": {
+    "target": "ES2020",
+    "skipLibCheck": true,
+		"moduleDetection": "force",
+		"module": "Preserve",
+		"resolveJsonModule": true,
+		"allowJs": true,
+		"esModuleInterop": true,
+		"isolatedModules": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true
+	},
+	"exclude": ["dist"]
+}

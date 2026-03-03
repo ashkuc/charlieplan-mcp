@@ -1,0 +1,48 @@
+name: Tests
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      integration:
+        description: Run integration tests (spins up Docker containers)
+        type: boolean
+        default: false
+
+jobs:
+  tests:
+    name: Run typecheck, lint, and tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck planka-api
+        run: pnpm --filter planka-api typecheck
+
+      - name: Build
+        run: pnpm build
+
+      - name: Typecheck mcp-server
+        run: pnpm --filter mcp-server typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Unit tests
+        run: pnpm test:unit
+      
+      - name: Integration tests
+        if: ${{ inputs.integration == true }}
+        run: pnpm test:integration

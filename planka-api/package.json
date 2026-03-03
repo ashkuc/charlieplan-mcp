@@ -1,0 +1,42 @@
+{
+  "name": "planka-api",
+  "version": "2.0.1",
+  "description": "Generated Planka API client with Zod validation",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    "require": {
+      "types": "./dist/index.d.cts",
+      "default": "./dist/index.cjs"
+    },
+    "import": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "scripts": {
+    "build": "pkgroll",
+    "typecheck": "tsc --noEmit",
+    "generate": "orval"
+  },
+  "keywords": [
+    "planka",
+    "api",
+    "client",
+    "zod"
+  ],
+  "author": "ashkuc",
+  "license": "MIT",
+  "devDependencies": {
+    "orval": "^7.3.0",
+    "pkgroll": "^2.26.3",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "zod": "^4.3.6"
+  },
+  "packageManager": "pnpm@9.12.2+sha256.2ef6e547b0b07d841d605240dce4d635677831148cd30f6d564b8f4f928f73d2"
+}
